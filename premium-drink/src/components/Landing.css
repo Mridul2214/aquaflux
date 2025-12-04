@@ -1,0 +1,76 @@
+.home-container {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.home-bg {
+  position: absolute;
+  inset: 0;
+  background: black;
+}
+
+.home-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, hsl(160 100% 50% / 0.1) 0%, transparent 50%);
+}
+
+.home-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.home-text {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+.home-subtitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.home-title {
+  font-weight: 900;
+  line-height: 1;
+  font-size: 6rem;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .home-title {
+    font-size: 8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-title {
+    font-size: 12rem;
+  }
+}
+
+.home-description {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 42rem;
+  margin-bottom: 3rem;
+}
+
+.home-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Add background noise texture if needed */
+}

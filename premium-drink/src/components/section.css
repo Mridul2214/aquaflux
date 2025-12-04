@@ -1,0 +1,194 @@
+/* ==================== Section Component Styles ==================== */
+
+/* Main Section */
+.flavor-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-color, hsl(120, 4%, 5%));
+}
+
+/* Background Wrapper */
+.flavor-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.flavor-bg-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 3.5;
+  filter: blur(2px);
+}
+
+/* Vignette Effects */
+.flavor-vignette {
+  position: absolute;
+  inset: 0;
+}
+
+.flavor-vignette-1 {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.flavor-vignette-2 {
+  background: radial-gradient(
+    circle at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 70%,
+    black 100%
+  );
+}
+
+.flavor-vignette-3 {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 25%,
+    rgba(0, 0, 0, 0.9) 80%
+  );
+}
+
+/* Content Wrapper */
+.flavor-content-wrapper {
+  position: relative;
+  z-index: 10;
+  container-type: inline-size;
+  padding: 0 1.5rem;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scene 3D Container */
+.scene-3d-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Title Styles */
+.flavor-title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  margin-bottom: 2rem;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--flavor-color, #7fff0f);
+}
+
+/* Button Styles */
+.flavor-button {
+  padding: 1.25rem 3rem;
+  background-color: transparent;
+  border: 2px solid currentColor;
+  font-size: 1.25rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.8s ease;
+  color: var(--flavor-color, #7fff0f);
+}
+
+.flavor-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px var(--flavor-color, #7fff0f);
+}
+
+/* Bottle Container */
+.flavor-bottle-container {
+  position: relative;
+  height: 31.25rem;
+  width: 100%;
+}
+
+/* Bottle animations */
+.flavor-bottle-container.from-left {
+  animation: bottle-slide-left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.flavor-bottle-container.from-right {
+  animation: bottle-slide-right 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+@keyframes bottle-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bottle-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Bottle Glow Effect */
+.flavor-bottle-glow {
+  position: absolute;
+  inset: 0;
+  filter: blur(60px);
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* ==================== Responsive Design ==================== */
+
+/* Tablet and larger */
+@media (min-width: 768px) {
+  .flavor-title {
+    font-size: 5rem;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1024px) {
+  .flavor-title {
+    font-size: 6rem;
+  }
+
+  .flavor-bottle-container {
+    height: 43.75rem;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1280px) {
+  .flavor-title {
+    font-size: 8rem;
+  }
+}
+
+/* 2XL screens */
+@media (min-width: 1536px) {
+  .flavor-title {
+    font-size: 9rem;
+  }
+}
